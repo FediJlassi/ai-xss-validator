@@ -1,0 +1,84 @@
+import json
+import os
+from dataclasses import dataclass, field
+from typing import List, Dict, Any
+
+
+@dataclass
+class AlertInstance:
+    uri: str
+    method: str
+    param: str
+    evidence: str
+
+
+@dataclass
+class Alert:
+    name: str
+    risk: str
+    confidence: str  # Added field
+    cweid: str
+    instances: List[AlertInstance] = field(default_factory=list)
+
+
+def parse_zap_report(json_data: Dict[str, Any]) -> List[Alert]:
+    xss_alerts: List[Alert] = []
+
+    sites = json_data.get("site", [])
+    if isinstance(sites, dict):
+        sites = [sites]
+
+    for site in sites:
+        for alert_data in site.get("alerts", []):
+            name = alert_data.get("name", "")
+            cwe_id = str(alert_data.get("cweid", ""))
+            plugin_id = str(alert_data.get("pluginid", ""))
+            
+            # Reflected XSS ONLY: confirmed active-scan plugin 40012, CWE-79.
+            if cwe_id == "79" and plugin_id == "40012":
+                instances_list = [
+                    AlertInstance(
+                        uri=inst.get("uri", ""),
+                        method=inst.get("method", ""),
+                        param=inst.get("param", ""),
+                        evidence=inst.get("evidence", ""),
+                    )
+                    for inst in alert_data.get("instances", [])
+                ]
+                
+                # Risk often comes back as "High (Medium)", we just want "High"
+                raw_risk = alert_data.get("riskdesc", alert_data.get("risk", ""))
+                clean_risk = raw_risk.split(" ")[0] if raw_risk else "High"
+                
+                xss_alerts.append(Alert(
+                    name=name,
+                    risk=clean_risk,
+                    confidence=alert_data.get("confidence", "Medium"),
+                    cweid=cwe_id,
+                    instances=instances_list,
+                ))
+
+    return xss_alerts
+
+
+if __name__ == "__main__":
+    report_path = os.path.join(os.getcwd(), "data", "dvwa_scan.json")
+
+    if os.path.exists(report_path):
+        with open(report_path, "r", encoding="utf-8") as f:
+            data = json.load(f)
+
+        results = parse_zap_report(data)
+
+        # Print exactly as required by Step 6
+        for alert in results:
+            for inst in alert.instances:
+                print(f"\n{alert.name}")
+                print(f"\nRisk : {alert.risk}")
+                print(f"\nConfidence : {alert.confidence}")
+                print(f"\nURL :\n{inst.uri}")
+                print(f"\nParameter :\n{inst.param}")
+                print(f"\nEvidence :\n{inst.evidence}")
+                print(f"\nCWE :\n{alert.cweid}\n")
+    else:
+        print(f"[ERROR] Report file not found at {report_path}")

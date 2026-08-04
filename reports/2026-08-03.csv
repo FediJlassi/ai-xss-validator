@@ -1,0 +1,3 @@
+Vulnerability,Risk,Confidence,Method,URL,Parameter,Evidence,CWE
+Cross Site Scripting (Reflected),High,2,POST,http://host.docker.internal:4280/vulnerabilities/csp/,include,</div><scrIpt>alert(1);</scRipt><div>,79
+Cross Site Scripting (Reflected),High,2,POST,http://host.docker.internal:4280/vulnerabilities/csp/,include,</div><scrIpt>alert(1);</scRipt><div>,79

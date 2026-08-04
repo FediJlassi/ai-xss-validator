@@ -1,0 +1,15 @@
+target:
+  url: http://127.0.0.1:3000
+  zap_url: http://host.docker.internal:3000
+
+zap:
+  proxy: http://127.0.0.1:8080
+
+credentials:
+  username: admin
+  password: password
+
+scan:
+  ajax: false
+  spider: true
+  active: true
