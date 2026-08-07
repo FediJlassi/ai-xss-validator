@@ -1,13 +1,21 @@
 target:
-  url: http://127.0.0.1:3000
-  zap_url: http://host.docker.internal:3000
+  url: http://127.0.0.1:4280
+  zap_url: http://host.docker.internal:4280
+  type: dvwa
+  security_level: low
+  seed_endpoints:
+    - url: /vulnerabilities/xss_r/
+      method: GET
+      params:
+        - name
+    
 
 zap:
   proxy: http://127.0.0.1:8080
 
 credentials:
-  username: admin
-  password: password
+  username: "admin"
+  password: "password"
 
 scan:
   ajax: false

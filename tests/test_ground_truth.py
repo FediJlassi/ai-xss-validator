@@ -1,8 +1,9 @@
 import sys
-from pathlib import Path
 import requests
+import pytest
+from pathlib import Path
 
-# Resolve path to 'src'
+# Fix paths to allow imports
 src_dir = str(Path(__file__).parent.parent / "src")
 if src_dir not in sys.path:
     sys.path.insert(0, src_dir)
@@ -10,50 +11,44 @@ if src_dir not in sys.path:
 from parser import Alert, AlertInstance
 from validator import validate_alert
 
-def run_ground_truth_test():
-    session = requests.Session()
-    payload = "<script>alert(1)</script>"
-
-    print("\n================ GROUND TRUTH TEST ================")
-
-    # 1. Test True Positive (/vuln)
-    vuln_url = f"http://127.0.0.1:5000/vuln?name={payload}"
-    alert_vuln = Alert(
+def _alert(path):
+    return Alert(
         name="Cross-Site Scripting (Reflected)",
-        risk="High",
-        confidence="Medium",
-        cweid="79",
-        instances=[
-            AlertInstance(
-                uri=vuln_url,
-                method="GET",
-                param="name",
-                evidence=payload
-            )
-        ]
+        risk="High", confidence="Medium", cweid="79",
+        instances=[AlertInstance(
+            uri=f"http://127.0.0.1:5000{path}?name=test",
+            method="GET", param="name", evidence="test",
+        )],
     )
-    res_vuln = validate_alert(session, alert_vuln)
-    print(f"[+] /vuln (Expected: Executed=True)  -> Result: {res_vuln}")
 
-    # 2. Test False Positive (/safe)
-    safe_url = f"http://127.0.0.1:5000/safe?name={payload}"
-    alert_safe = Alert(
-        name="Cross-Site Scripting (Reflected)",
-        risk="High",
-        confidence="Medium",
-        cweid="79",
-        instances=[
-            AlertInstance(
-                uri=safe_url,
-                method="GET",
-                param="name",
-                evidence=payload
-            )
-        ]
-    )
-    res_safe = validate_alert(session, alert_safe)
-    print(f"[+] /safe (Expected: Executed=False) -> Result: {res_safe}")
-    print("===================================================\n")
+def test_vuln_route_is_confirmed():
+    """Test that the true positive route successfully reflects unescaped XSS."""
+    result = validate_alert(requests.Session(), _alert("/vuln"))
+    
+    # Extract the actual list of results using the correct key
+    raw_results = result.get("raw_results", [])
+    if not raw_results:
+        pytest.fail(f"No results found! Dictionary dump: {result}")
+        
+    inst = raw_results[0]
+    
+    # Check the properties directly on the ValidationResult object
+    is_reflected = getattr(inst, "reflection_detected", False)
+    is_escaped = getattr(inst, "escaped", True)
+    
+    assert is_reflected is True, "Expected the payload to be reflected!"
+    assert is_escaped is False, "Expected the payload to be completely unescaped (VULNERABLE)!"
 
-if __name__ == "__main__":
-    run_ground_truth_test()
+def test_safe_route_is_not_confirmed():
+    """Test that the true negative (safe) route is caught by the validator."""
+    result = validate_alert(requests.Session(), _alert("/safe"))
+    
+    raw_results = result.get("raw_results", [])
+    if not raw_results:
+        pytest.fail(f"No results found! Dictionary dump: {result}")
+        
+    inst = raw_results[0]
+    
+    is_escaped = getattr(inst, "escaped", False)
+    
+    assert is_escaped is True, "Safe route should have escaped the payload (SAFE)!"

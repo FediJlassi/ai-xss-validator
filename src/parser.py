@@ -36,15 +36,30 @@ def parse_zap_report(json_data: Dict[str, Any]) -> List[Alert]:
             
             # Reflected XSS ONLY: confirmed active-scan plugin 40012, CWE-79.
             if cwe_id == "79" and plugin_id == "40012":
-                instances_list = [
-                    AlertInstance(
-                        uri=inst.get("uri", ""),
-                        method=inst.get("method", ""),
-                        param=inst.get("param", ""),
-                        evidence=inst.get("evidence", ""),
-                    )
-                    for inst in alert_data.get("instances", [])
-                ]
+                
+                # --- DEDUPLICATION LOGIC (Fixes 46 vs 23 total payloads) ---
+                instances_list = []
+                seen_instances = set()
+
+                for inst in alert_data.get("instances", []):
+                    uri = inst.get("uri", "")
+                    method = inst.get("method", "")
+                    param = inst.get("param", "")
+
+                    # Uniqueness signature: URI + Method + Parameter
+                    instance_key = (uri, method, param)
+
+                    if instance_key not in seen_instances:
+                        seen_instances.add(instance_key)
+                        instances_list.append(
+                            AlertInstance(
+                                uri=uri,
+                                method=method,
+                                param=param,
+                                evidence=inst.get("evidence", ""),
+                            )
+                        )
+                # --------------------------------------------------------
                 
                 # Risk often comes back as "High (Medium)", we just want "High"
                 raw_risk = alert_data.get("riskdesc", alert_data.get("risk", ""))

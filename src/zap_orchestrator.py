@@ -115,8 +115,13 @@ def run_scan(config: dict, report_output_path: str) -> dict:
         discovered_eps = discover_dvwa_parameters(auth_session, direct_url)
 
     else:
-        print("[INFO] Juice Shop detected - skipping authentication")
+        print(f"[INFO] Non-DVWA target detected - skipping authentication")
         auth_session = requests.Session()
+    # Inject YAML seeds dynamically (Target Agnostic)
+    yaml_seeds = config["target"].get("seed_endpoints", [])
+    if yaml_seeds:
+        print(f"[INFO] Injecting {len(yaml_seeds)} seed endpoint(s) from config")
+        discovered_eps.extend(yaml_seeds)
 
     # 2. Register site in ZAP using Docker URL
     zap.core.access_url(zap_url, followredirects=True)
@@ -159,19 +164,22 @@ def run_scan(config: dict, report_output_path: str) -> dict:
     # Prime tree using Docker URL
     proxied_session = requests.Session()
     proxied_session.proxies = {"http": zap_proxy, "https": zap_proxy}
-    if is_dvwa:
-        for ep in discovered_eps:
-            try:
-                target = f"{zap_url}{ep['url']}"
-                params = {p: "zaptest" for p in ep["params"]}
-                params["Submit"] = "Submit"
-                if ep["method"] == "GET":
-                    proxied_session.get(target, params=params, timeout=5)
-                else:
-                    proxied_session.post(target, data=params, timeout=5)
-            except Exception:
-                pass
-        time.sleep(2)
+    # Prime tree using Docker URL
+    proxied_session = requests.Session()
+    proxied_session.proxies = {"http": zap_proxy, "https": zap_proxy}
+    
+    for ep in discovered_eps:
+        try:
+            target = f"{zap_url}{ep['url']}"
+            params = {p: "zaptest" for p in ep["params"]}
+            params["Submit"] = "Submit"
+            if ep["method"] == "GET":
+                proxied_session.get(target, params=params, timeout=5)
+            else:
+                proxied_session.post(target, data=params, timeout=5)
+        except Exception:
+            pass
+    time.sleep(2)
 
     # 4. Active Scan based on config toggle
     if config["scan"]["active"]:
