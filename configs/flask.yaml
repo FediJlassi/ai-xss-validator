@@ -1,0 +1,54 @@
+# Flask Ground Truth — no auth, endpoints seeded from config
+target:
+  type: generic
+  url: "http://127.0.0.1:5000"
+  zap_url: "http://host.docker.internal:5000"
+  seed_endpoints:
+    - url: "/body/get/vuln"
+      method: GET
+      params: ["name"]
+    - url: "/body/get/safe"
+      method: GET
+      params: ["name"]
+    - url: "/attr/get/vuln"
+      method: GET
+      params: ["q"]
+    - url: "/attr/get/safe"
+      method: GET
+      params: ["q"]
+    - url: "/script/get/vuln"
+      method: GET
+      params: ["id"]
+    - url: "/script/get/safe"
+      method: GET
+      params: ["id"]
+    - url: "/event/get/vuln"
+      method: GET
+      params: ["msg"]
+    - url: "/filter/get/partial"
+      method: GET
+      params: ["val"]
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+credentials:
+  username: ""
+  password: ""
+
+scan:
+  spider: false        # seeding is enough for this app
+  ajax: false
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  plugins:
+    - 40012
+    - 40014
+    - 40026            # safe here: Flask app is light, DOM scanner works
+    - 40016
+  max_scan_minutes: 10
+
+dataset:
+  enabled: true

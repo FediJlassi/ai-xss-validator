@@ -1,0 +1,27 @@
+target:
+  type: generic
+  url: "https://mrs-fee-grows-setting.trycloudflare.com" 
+  zap_url: "https://mrs-fee-grows-setting.trycloudflare.com" 
+  use_crawler: false
+  seed_endpoints:
+    - url: "/body/get/vuln"
+      method: GET
+      params: ["name"]
+    - url: "/script/get/vuln"
+      method: GET
+      params: ["id"]
+    - url: "/body/get/safe"
+      method: GET
+      params: ["name"]
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+scan:
+  spider: false
+  active: true
+  max_scan_minutes: 3
+  plugins: [40012, 40016]
+
+dataset:
+  enabled: false

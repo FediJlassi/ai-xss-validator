@@ -1,0 +1,11 @@
+[
+  "execution_confirmed",
+  "reflection_ratio",
+  "execution_ratio",
+  "script_context",
+  "attribute_context",
+  "event_handler_context",
+  "text_context",
+  "risk",
+  "confidence"
+]

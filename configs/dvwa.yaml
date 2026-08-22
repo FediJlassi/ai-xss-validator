@@ -1,0 +1,31 @@
+# DVWA — authenticated target, CSRF tokens, crawler discovery
+target:
+  type: dvwa
+  url: "http://127.0.0.1:4280"
+  zap_url: "http://host.docker.internal:4280"   # URL ZAP (in Docker) uses
+  security_level: "low"                          # low | medium | high
+  seed_endpoints: []                             # crawler discovers endpoints
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+credentials:
+  username: "admin"
+  password: "password"
+
+scan:
+  spider: true
+  ajax: false
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  # 40026 (DOM scanner) excluded: it hangs the Docker headless browser on DVWA
+  plugins:
+    - 40012   # XSS Reflected
+    - 40014   # XSS Persistent
+    - 40016   # XSS Persistent - Prime
+  max_scan_minutes: 15
+
+dataset:
+  enabled: true

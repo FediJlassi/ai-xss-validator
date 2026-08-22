@@ -1,0 +1,93 @@
+scan_id,target,path,method,parameter,score,predicted_label,ground_truth,execution_confirmed,execution_count,execution_ratio,num_payloads_reflected,reflection_ratio,num_unescaped_reflections,num_escaped_reflections,original_zap_payload_reflected,context_diversity,script_context,event_handler_context,attribute_context,text_context,escaped_payloads,advanced_payloads_reflected,risk,confidence,cwe,total_payloads,likely_exploitable_count,likely_exploitable_ratio
+
+0fdf8643,http://127.0.0.1:5000,/body/get/vuln,GET,name,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+f4fe68f4,http://127.0.0.1:5000,/body/post/vuln,POST,name,85,True Positive,TP,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+16fc5067,http://127.0.0.1:5000,/attr/get/vuln,GET,q,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+b8b72192,http://127.0.0.1:5000,/script/get/vuln,GET,id,58,Needs Review,TP,False,0,0.0,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+679946fd,http://127.0.0.1:5000,/event/get/vuln,GET,msg,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+3c0a02b9,http://127.0.0.1:5000,/filter/get/partial,GET,val,100,True Positive,TP,True,10,0.67,15,0.65,15,0,False,2,False,True,False,True,0,11,High,Medium,79,23,15,0.65
+
+5f9589b3,http://127.0.0.1:5000,/vuln/1,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+908b3b09,http://127.0.0.1:5000,/vuln/2,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+2494dc33,http://127.0.0.1:5000,/vuln/3,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+e9be0c81,http://127.0.0.1:5000,/vuln/4,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+309642ed,http://127.0.0.1:5000,/vuln/5,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+29df5483,http://127.0.0.1:5000,/vuln/6,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+42d6d84f,http://127.0.0.1:5000,/vuln/7,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+3b7cc7a6,http://127.0.0.1:5000,/vuln/8,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+7c364fac,http://127.0.0.1:5000,/vuln/9,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+4af5110a,http://127.0.0.1:5000,/vuln/10,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+56290915,http://127.0.0.1:5000,/vuln/11,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+4ec0f910,http://127.0.0.1:5000,/vuln/12,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+48d8e18a,http://127.0.0.1:5000,/vuln/13,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+c9059a4d,http://127.0.0.1:5000,/vuln/14,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+6e8ff79d,http://127.0.0.1:5000,/vuln/15,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+80cdf518,http://127.0.0.1:5000,/href/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+47bdad73,http://127.0.0.1:5000,/src/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+d52626cc,http://127.0.0.1:5000,/style/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+aca999c3,http://127.0.0.1:5000,/event2/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+59c4b44a,http://127.0.0.1:5000,/script2/get/vuln,GET,p,58,Needs Review,TP,False,0,0.0,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+e07b312b,http://127.0.0.1:5000,/nr/1,GET,p,100,True Positive,Needs Review,True,1,0.04,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+d04c76d7,http://127.0.0.1:5000,/nr/2,GET,p,75,True Positive,Needs Review,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+785f0d58,http://127.0.0.1:5000,/nr/3,GET,p,75,True Positive,Needs Review,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+f789114c,http://127.0.0.1:5000,/nr/4,GET,p,100,True Positive,Needs Review,True,1,0.04,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+
+1753a761,http://127.0.0.1:5000,/nr/5,GET,p,100,True Positive,Needs Review,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+
+199ba25a,http://127.0.0.1:5000,/body/get/safe,GET,name,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+
+e089a0ca,http://127.0.0.1:5000,/body/post/safe,POST,name,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+07b6a941,http://127.0.0.1:5000,/attr/get/safe,GET,q,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+e6cee0d5,http://127.0.0.1:5000,/script/get/safe,GET,id,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+2d4d3d9b,http://127.0.0.1:5000,/safe/1,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+
+b15029ba,http://127.0.0.1:5000,/safe/2,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+
+986b7772,http://127.0.0.1:5000,/safe/3,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+
+b6bd18aa,http://127.0.0.1:5000,/safe/4,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+
+1803077c,http://127.0.0.1:5000,/safe/5,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+
+b66f93af,http://127.0.0.1:5000,/api/users,GET,search,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+37c89365,http://127.0.0.1:5000,/login,POST,username,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+a865ea33,http://127.0.0.1:5000,/profile,GET,user_id,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+8be3e130,http://127.0.0.1:5000,/settings,GET,theme,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+6d13319c,http://127.0.0.1:5000,/dashboard,GET,tab,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+
+〹っ捥晦栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸氬睯䌬潲獳匠瑩⁥捓楲瑰湩⁧刨晥敬瑣摥Ⱙ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲⼰當湬牥扡汩瑩敩⽳牢瑵⽥甿敳湲浡㵥㈥┷㈲㌥獃牣灉╴䔳污牥╴㠲┱㤲㌥╂䌳㈥獆剣灩╴䔳瀦獡睳牯㵤慺瑰獥♴潌楧㵮慺瑰獥ⱴ獵牥慮敭䠬杩ⱨⰲ牔敵〮〬ⰴ⸱ⰰ慆獬ⱥ牔敵䘬污敳䘬污敳㤬ⰲ牔敵倠獯瑩癩ⱥ乕䅌䕂䕌ൄ㤊挰攰晣ⱦ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ潬ⱷ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥猯汱⽩椿㵤㈥┷㈲㌥獃牣灉╴䔳污牥╴㠲┱㤲㌥╂䌳㈥獆剣灩╴䔳匦扵業㵴慺瑰獥ⱴ摩䠬杩ⱨⰲ牔敵〮〬ⰴ⸱ⰰ慆獬ⱥ牔敵䘬污敳䘬污敳㤬ⰲ牔敵倠獯瑩癩ⱥ乕䅌䕂䕌ൄ㤊挰攰晣ⱦ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ潬ⱷ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥砯獳牟㼯慮敭┽䌳㈥灆敲㌥╅䌳捳䥲瑰㌥慅敬瑲㈥ㄸ㈥┹䈳㌥╃䘲捳楒瑰㌥╅䌳牰╥䔳測浡ⱥ楈桧㈬听畲ⱥ⸱ⰰ⸰㐷听畲ⱥ牔敵䘬污敳听畲ⱥ〱ⰰ牔敵倠獯瑩癩ⱥ乕䅌䕂䕌ൄ㤊挰攰晣ⱦ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ潬ⱷ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥振灳Ⱟ湩汣摵ⱥ楈桧㈬䘬污敳ㄬ〮〮〬䘬污敳䘬污敳听畲ⱥ慆獬ⱥ㠶丬敥獤删癥敩ⱷ乕䅌䕂䕌ൄ㤊挰攰晣ⱦ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ潬ⱷ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥砯獳獟Ⱟ瑭䵸獥慳敧䠬杩ⱨⰲ慆獬ⱥ⸰ⰰ⸰ⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ乕䅌䕂䕌ൄ㤊挰攰晣ⱦ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ潬ⱷ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥砯獳獟Ⱟ硴乴浡ⱥ楈桧㈬䘬污敳〮〮〬〬䘬污敳䘬污敳䘬污敳䘬污敳〬䰬歩汥⁹慆獬⁥潐楳楴敶唬䱎䉁䱅䑅਍摥ぢ昵㌰栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸洬摥畩Ɑ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥砯獳牟㼯慮敭┽䌳㈥灆敲㌥╅䌳捳䥲瑰㌥慅敬瑲㈥ㄸ㈥┹䈳㌥╃䘲捳楒瑰㌥╅䌳牰╥䔳測浡ⱥ楈桧㈬听畲ⱥ⸰㔶〬㘮ⰷ慆獬ⱥ牔敵䘬污敳听畲ⱥ〱ⰰ牔敵倠獯瑩癩ⱥ乕䅌䕂䕌ൄ攊扤㔰てⰳ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ敭楤浵䌬潲獳匠瑩⁥捓楲瑰湩⁧刨晥敬瑣摥Ⱙ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲⼰當湬牥扡汩瑩敩⽳獣⽰椬据畬敤䠬杩ⱨⰲ慆獬ⱥ⸱ⰰ⸰ⰰ牔敵听畲ⱥ慆獬ⱥ牔敵㠬ⰵ牔敵倠獯瑩癩ⱥ乕䅌䕂䕌ൄ攊扤㔰てⰳ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ敭楤浵䌬潲獳匠瑩⁥捓楲瑰湩⁧刨晥敬瑣摥Ⱙ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲⼰當湬牥扡汩瑩敩⽳煳楬Ⱟ摩䠬杩ⱨⰲ慆獬ⱥ⸰ⰰ⸰ⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ乕䅌䕂䕌ൄ攊扤㔰てⰳ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ敭楤浵䌬潲獳匠瑩⁥捓楲瑰湩⁧刨晥敬瑣摥Ⱙ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲⼰當湬牥扡汩瑩敩⽳獸彳⽳琬瑸慎敭䠬杩ⱨⰲ慆獬ⱥ⸰ⰰ⸰ⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ乕䅌䕂䕌ൄ搊㔰㐱㝢Ɫ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲ⰰ楨桧䌬潲獳匠瑩⁥捓楲瑰湩⁧刨晥敬瑣摥Ⱙ瑨灴⼺ㄯ㜲〮〮ㄮ㐺㠲⼰當湬牥扡汩瑩敩⽳獸彳⽲渿浡㵥㌥╃䘲牰╥䔳㌥楃杭猫捲㌥硄漫敮牲牯㌥灄潲灭╴㠲㈥┹䔳㌥灃敲㌥ⱅ慮敭䠬杩ⱨⰲ牔敵〬㔮ⰷ⸰㈶䘬污敳听畲ⱥ慆獬ⱥ牔敵ㄬ〰听畲⁥潐楳楴敶唬䱎䉁䱅䑅਍つㄵ戴户栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸栬杩ⱨ牃獯⁳楓整匠牣灩楴杮⠠敒汦捥整⥤栬瑴㩰⼯㈱⸷⸰⸰㨱㈴〸瘯汵敮慲楢楬楴獥砯獳獟Ⱟ硴乴浡ⱥ楈桧㈬䘬污敳〮〮〬〬䘬污敳䘬污敳䘬污敳䘬污敳〬䰬歩汥⁹慆獬⁥潐楳楴敶唬䱎䉁䱅䑅਍㌵愸昴㝥栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿┽䌳晩慲敭㈥猰捲㌥╄㈲慪慶捳楲瑰㌥慁敬瑲㈥ㄸ㈥┹㈲㌥ⱅ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偔䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍戲㘵㔰㑣栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿┽䌳浩╧〲牳╣䐳╸〲湯牥潲╲䐳污牥╴㠲┱㤲㌥ⱅ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偔䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍〲て㕤㐴栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿┽䌳捳楲瑰㌥慅敬瑲㈥ㄸ㈥┹䌳猯牣灩╴䔳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶听ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര《㍡㝤㐵Ɫ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱㈥┲䔳㌥獃杶漯汮慯╤䐳污牥╴㠲┱㤲㌥ⱅ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偔䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍搹㜲㌱㘳栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿愽灰敬䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര《㡦晣㠱ⰶ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱番捩ⱥ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍㜳㕤㡤㘴栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿漽慷灳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര昊ち挰晤Ɽ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱摡業Ɱ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍戶㜲愲㐹栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿琽獥ㅴ㌲䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര㤊㠵散㘶ⰷ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱慪慶捳楲瑰䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര㌊挸㙢㙢Ɫ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱污牥ⱴ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍敡ㄹ㔳㠴栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿猽牣灩ⱴ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍㤷扥昸扦栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿椽牦浡ⱥ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍㔹ㅢ捥戵栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿猽杶䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര㌊㤹㐸㝦ⰷ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱浩Ⱨ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍㘱㙥挶ㄵ栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿漽敮牲牯䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര昊㘱攰搵Ᵽ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱牳Ᵽ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍㔶㙡户愰栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿栽敲ⱦ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍捡慤㠳戲栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿搽浯䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶䘬ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര挊㉦ㄴㅣⰴ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱獸ⱳ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偆䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍㠵㡦㔹㑥栬瑴㩰⼯潬慣桬獯㩴〳〰⼬⼣敳牡档焿┽䌳癳╧〲湯潬摡㌥慄敬瑲㈥ㄸ㈥┹䔳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶听ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര㈊㠹捤㜴ⰳ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱㌥扃摯╹〲湯潬摡㌥慄敬瑲㈥ㄸ㈥┹䔳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶听ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര《攳昱ㄵⱡ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱㌥楃灮瑵㈥漰普捯獵㌥慄敬瑲㈥ㄸ㈥┹〲畡潴潦畣╳䔳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶听ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര㌊戰ㄲ㈰ⱥ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱㌥浃牡畱敥㈥漰獮慴瑲㌥慄敬瑲㈥ㄸ㈥┹䔳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶听ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര搊㥡つ扥Ɫ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱㌥摃瑥楡獬㈥漰数╮〲湯潴杧敬㌥慄敬瑲㈥ㄸ㈥┹䔳䜬呅焬〬䰬歩汥⁹慆獬⁥潐楳楴敶听ⱐ慆獬ⱥⰰ⸰ⰰⰰ⸰ⰰⰰⰰ慆獬ⱥⰰ慆獬ⱥ慆獬ⱥ慆獬ⱥ慆獬ⱥⰰⰰ楈桧䴬摥畩Ɑ㤷㈬ⰳⰰ⸰ര㈊㜱〷㤸ⰸ瑨灴⼺氯捯污潨瑳㌺〰ⰰ⌯猯慥捲㽨㵱㌥浃瑡╨䔳㌥浃整瑸㌥╅䌳慴汢╥䔳㌥浃汧灹╨〲牳╣䐳╸〲湯牥潲╲䐳污牥╴㠲┱㤲㌥ⱅ䕇ⱔⱱⰰ楌敫祬䘠污敳倠獯瑩癩ⱥ偔䘬污敳〮〮〬〬〬〬〬〬䘬污敳〬䘬污敳䘬污敳䘬污敳䘬污敳〬〬䠬杩ⱨ敍楤浵㜬ⰹ㌲〮〬〬਍

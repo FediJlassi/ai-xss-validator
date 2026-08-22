@@ -5,7 +5,7 @@ import requests
 from bs4 import BeautifulSoup
 
 
-def discover_dvwa_parameters(session: requests.Session, base_url: str) -> list:
+def discover_parameters(session: requests.Session, base_url: str) -> list:
     """Recursively crawls the target site, extracts form actions, methods, 
     and parameters, saves them to data/endpoints.json, and returns them.
     """

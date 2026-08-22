@@ -1,0 +1,7 @@
+name,risk,confidence,cweid,label,score,instances,confirmed,reflected
+Cross Site Scripting (Reflected),High,2,79,Likely False Positive,0,23,0,0
+Cross Site Scripting (Reflected),High,2,79,Likely False Positive,0,23,0,0
+Cross Site Scripting (Reflected),High,2,79,True Positive,100,23,14,23
+Cross Site Scripting (Reflected),High,2,79,Needs Review,68,23,0,23
+Cross Site Scripting (Reflected),High,2,79,Likely False Positive,0,23,0,0
+Cross Site Scripting (Reflected),High,2,79,Likely False Positive,0,23,0,0

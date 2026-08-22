@@ -1,0 +1,92 @@
+scan_id,target,security_level,path,method,parameter,score,predicted_label,ground_truth,execution_confirmed,execution_count,execution_ratio,num_payloads_reflected,reflection_ratio,num_unescaped_reflections,num_escaped_reflections,original_zap_payload_reflected,context_diversity,script_context,event_handler_context,attribute_context,text_context,escaped_payloads,advanced_payloads_reflected,risk,confidence,cwe,total_payloads,likely_exploitable_count,likely_exploitable_ratio
+0fdf8643,http://127.0.0.1:5000,none,/body/get/vuln,GET,name,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+f4fe68f4,http://127.0.0.1:5000,none,/body/post/vuln,POST,name,85,True Positive,TP,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+16fc5067,http://127.0.0.1:5000,none,/attr/get/vuln,GET,q,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+b8b72192,http://127.0.0.1:5000,none,/script/get/vuln,GET,id,58,Needs Review,TP,False,0,0.0,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+679946fd,http://127.0.0.1:5000,none,/event/get/vuln,GET,msg,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+3c0a02b9,http://127.0.0.1:5000,none,/filter/get/partial,GET,val,100,True Positive,TP,True,10,0.67,15,0.65,15,0,False,2,False,True,False,True,0,11,High,Medium,79,23,15,0.65
+5f9589b3,http://127.0.0.1:5000,none,/vuln/1,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+908b3b09,http://127.0.0.1:5000,none,/vuln/2,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+2494dc33,http://127.0.0.1:5000,none,/vuln/3,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+e9be0c81,http://127.0.0.1:5000,none,/vuln/4,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+309642ed,http://127.0.0.1:5000,none,/vuln/5,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+29df5483,http://127.0.0.1:5000,none,/vuln/6,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+42d6d84f,http://127.0.0.1:5000,none,/vuln/7,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+3b7cc7a6,http://127.0.0.1:5000,none,/vuln/8,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+7c364fac,http://127.0.0.1:5000,none,/vuln/9,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+4af5110a,http://127.0.0.1:5000,none,/vuln/10,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+56290915,http://127.0.0.1:5000,none,/vuln/11,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+4ec0f910,http://127.0.0.1:5000,none,/vuln/12,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+48d8e18a,http://127.0.0.1:5000,none,/vuln/13,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+c9059a4d,http://127.0.0.1:5000,none,/vuln/14,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+6e8ff79d,http://127.0.0.1:5000,none,/vuln/15,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+80cdf518,http://127.0.0.1:5000,none,/href/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+47bdad73,http://127.0.0.1:5000,none,/src/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+d52626cc,http://127.0.0.1:5000,none,/style/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+aca999c3,http://127.0.0.1:5000,none,/event2/get/vuln,GET,p,100,True Positive,TP,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+59c4b44a,http://127.0.0.1:5000,none,/script2/get/vuln,GET,p,58,Needs Review,TP,False,0,0.0,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+e07b312b,http://127.0.0.1:5000,none,/nr/1,GET,p,100,True Positive,Needs Review,True,1,0.04,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+d04c76d7,http://127.0.0.1:5000,none,/nr/2,GET,p,75,True Positive,Needs Review,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+785f0d58,http://127.0.0.1:5000,none,/nr/3,GET,p,75,True Positive,Needs Review,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+f789114c,http://127.0.0.1:5000,none,/nr/4,GET,p,100,True Positive,Needs Review,True,1,0.04,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+1753a761,http://127.0.0.1:5000,none,/nr/5,GET,p,100,True Positive,Needs Review,True,4,0.17,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+199ba25a,http://127.0.0.1:5000,none,/body/get/safe,GET,name,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+e089a0ca,http://127.0.0.1:5000,none,/body/post/safe,POST,name,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+07b6a941,http://127.0.0.1:5000,none,/attr/get/safe,GET,q,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+e6cee0d5,http://127.0.0.1:5000,none,/script/get/safe,GET,id,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+2d4d3d9b,http://127.0.0.1:5000,none,/safe/1,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+b15029ba,http://127.0.0.1:5000,none,/safe/2,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+986b7772,http://127.0.0.1:5000,none,/safe/3,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+b6bd18aa,http://127.0.0.1:5000,none,/safe/4,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+1803077c,http://127.0.0.1:5000,none,/safe/5,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+b66f93af,http://127.0.0.1:5000,none,/api/users,GET,search,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+37c89365,http://127.0.0.1:5000,none,/login,POST,username,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+a865ea33,http://127.0.0.1:5000,none,/profile,GET,user_id,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+8be3e130,http://127.0.0.1:5000,none,/settings,GET,theme,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+6d13319c,http://127.0.0.1:5000,none,/dashboard,GET,tab,0,Likely False Positive,FP,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,Medium,79,23,0,0.0
+b44ac3c8,http://127.0.0.1:5000,none,/vuln/16,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+a0bbd5fe,http://127.0.0.1:5000,none,/vuln/17,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+3b021e20,http://127.0.0.1:5000,none,/vuln/18,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+e00d1572,http://127.0.0.1:5000,none,/vuln/19,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+786c73aa,http://127.0.0.1:5000,none,/vuln/20,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+58708813,http://127.0.0.1:5000,none,/vuln/21,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+383fdcd9,http://127.0.0.1:5000,none,/vuln/22,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+735f476c,http://127.0.0.1:5000,none,/vuln/23,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+6f948e71,http://127.0.0.1:5000,none,/vuln/24,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+62fc76ef,http://127.0.0.1:5000,none,/vuln/25,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+95afbb76,http://127.0.0.1:5000,none,/vuln/26,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+d8831f20,http://127.0.0.1:5000,none,/vuln/27,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+e4a71ab1,http://127.0.0.1:5000,none,/vuln/28,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+add84fad,http://127.0.0.1:5000,none,/vuln/29,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+f8d9390a,http://127.0.0.1:5000,none,/vuln/30,GET,p,100,True Positive,TP,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+8e14fa4a,http://127.0.0.1:5000,none,/safe/6,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+60ec5fc0,http://127.0.0.1:5000,none,/safe/7,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+2bd2c5d5,http://127.0.0.1:5000,none,/safe/8,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+4781281f,http://127.0.0.1:5000,none,/safe/9,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+b29606b9,http://127.0.0.1:5000,none,/safe/10,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+c813f7a4,http://127.0.0.1:5000,none,/safe/11,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+e332aaea,http://127.0.0.1:5000,none,/safe/12,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+1218dd99,http://127.0.0.1:5000,none,/safe/13,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+e6b37bd0,http://127.0.0.1:5000,none,/safe/14,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+83cb89d2,http://127.0.0.1:5000,none,/safe/15,GET,p,18,Likely False Positive,FP,False,0,0.0,16,0.7,2,14,False,2,False,False,False,True,14,11,High,Medium,79,23,2,0.09
+f7eeea25,http://127.0.0.1:5000,none,/review/1,GET,p,100,True Positive,Needs Review,True,1,0.04,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+0d46ba91,http://127.0.0.1:5000,none,/review/2,GET,p,75,True Positive,Needs Review,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+fbe57060,http://127.0.0.1:5000,none,/review/3,GET,p,100,True Positive,Needs Review,True,1,0.04,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+e835037a,http://127.0.0.1:5000,none,/review/4,GET,p,75,True Positive,Needs Review,False,0,0.0,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+dff71434,http://127.0.0.1:5000,none,/review/5,GET,p,100,True Positive,Needs Review,True,2,0.09,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+579e8b96,http://127.0.0.1:5000,none,/review/6,GET,p,100,True Positive,Needs Review,True,2,0.09,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+f6f39872,http://127.0.0.1:5000,none,/review/7,GET,p,100,True Positive,Needs Review,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+c41bd536,http://127.0.0.1:5000,none,/review/8,GET,p,100,True Positive,Needs Review,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+baf5c175,http://127.0.0.1:5000,none,/review/9,GET,p,100,True Positive,Needs Review,True,17,0.74,23,1.0,23,0,False,3,True,True,False,True,0,18,High,Medium,79,23,23,1.0
+22a6dcd2,http://127.0.0.1:5000,none,/review/10,GET,p,100,True Positive,Needs Review,True,2,0.09,23,1.0,23,0,False,1,False,False,True,False,0,18,High,Medium,79,23,23,1.0
+50ee9c8f,http://127.0.0.1:5000,none,/filter/get/partial,GET,name,100,True Positive,UNLABELED,True,69,1.0,69,1.0,69,0,False,1,False,True,False,False,0,45,High,3,79,69,69,1.0
+50ee9c8f,http://127.0.0.1:5000,none,/body/get/vuln,GET,q,100,True Positive,UNLABELED,True,92,0.8,115,1.0,115,0,False,3,True,True,True,False,0,75,High,2,79,115,115,1.0
+50ee9c8f,http://127.0.0.1:5000,none,/event/get/vuln,GET,q,100,True Positive,UNLABELED,True,92,0.8,115,1.0,115,0,False,3,True,True,True,False,0,75,High,2,79,115,115,1.0
+50ee9c8f,http://127.0.0.1:5000,none,/filter/get/partial,GET,q,100,True Positive,UNLABELED,True,92,0.8,115,1.0,115,0,False,3,True,True,True,False,0,75,High,2,79,115,115,1.0
+50ee9c8f,http://127.0.0.1:5000,none,/script/get/vuln,GET,q,100,True Positive,UNLABELED,True,92,0.8,115,1.0,115,0,False,3,True,True,True,False,0,75,High,2,79,115,115,1.0
+08658c29,http://127.0.0.1:4280,low,/vulnerabilities/brute/,GET,username,0,Likely False Positive,UNLABELED,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,2,79,23,0,0.0
+08658c29,http://127.0.0.1:4280,low,/vulnerabilities/sqli/,GET,id,0,Likely False Positive,UNLABELED,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,2,79,23,0,0.0
+08658c29,http://127.0.0.1:4280,low,/vulnerabilities/xss_r/,GET,name,55,Needs Review,UNLABELED,False,0,0.0,23,1.0,23,0,False,1,False,True,False,False,0,15,High,2,79,23,23,1.0
+08658c29,http://127.0.0.1:4280,low,/vulnerabilities/csp/,POST,include,68,Needs Review,UNLABELED,False,0,0.0,23,1.0,23,0,False,1,True,False,False,False,0,15,High,2,79,23,23,1.0
+08658c29,http://127.0.0.1:4280,low,/vulnerabilities/xss_s/,POST,mtxMessage,0,Likely False Positive,UNLABELED,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,2,79,23,0,0.0
+08658c29,http://127.0.0.1:4280,low,/vulnerabilities/xss_s/,POST,txtName,0,Likely False Positive,UNLABELED,False,0,0.0,0,0.0,0,0,False,0,False,False,False,False,0,0,High,2,79,23,0,0.0

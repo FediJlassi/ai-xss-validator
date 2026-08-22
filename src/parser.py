@@ -16,9 +16,24 @@ class AlertInstance:
 class Alert:
     name: str
     risk: str
-    confidence: str  # Added field
+    confidence: str  
     cweid: str
+    xss_type: str = "Reflected"  # Added field to track XSS type
     instances: List[AlertInstance] = field(default_factory=list)
+def flatten_alerts(alerts):
+    """One finding per unique (path, method, param)."""
+    from urllib.parse import urlparse
+    findings = []
+    for alert in alerts:
+        grouped = {}
+        for inst in alert.instances:
+            key = (urlparse(inst.uri).path, inst.method, inst.param)
+            grouped.setdefault(key, {"alert": alert, "sample_uri": inst.uri,
+                                     "path": key[0], "method": key[1],
+                                     "param": key[2], "instances": []})
+            grouped[key]["instances"].append(inst)
+        findings.extend(grouped.values())
+    return findings
 
 
 def parse_zap_report(json_data: Dict[str, Any]) -> List[Alert]:
@@ -34,10 +49,19 @@ def parse_zap_report(json_data: Dict[str, Any]) -> List[Alert]:
             cwe_id = str(alert_data.get("cweid", ""))
             plugin_id = str(alert_data.get("pluginid", ""))
             
-            # Reflected XSS ONLY: confirmed active-scan plugin 40012, CWE-79.
-            if cwe_id == "79" and plugin_id == "40012":
+            # Map ZAP plugin IDs to XSS types
+            xss_type_map = {
+                "40012": "Reflected",
+                "40014": "Stored",
+                "40016": "Stored",
+                "40026": "DOM"
+            }
+            
+            # Check if it's CWE-79 and matches one of our target XSS plugins
+            if cwe_id == "79" and plugin_id in xss_type_map:
+                detected_type = xss_type_map[plugin_id]
                 
-                # --- DEDUPLICATION LOGIC (Fixes 46 vs 23 total payloads) ---
+                # --- DEDUPLICATION LOGIC ---
                 instances_list = []
                 seen_instances = set()
 
@@ -70,6 +94,7 @@ def parse_zap_report(json_data: Dict[str, Any]) -> List[Alert]:
                     risk=clean_risk,
                     confidence=alert_data.get("confidence", "Medium"),
                     cweid=cwe_id,
+                    xss_type=detected_type,  # Inject the tagged type
                     instances=instances_list,
                 ))
 
@@ -85,10 +110,10 @@ if __name__ == "__main__":
 
         results = parse_zap_report(data)
 
-        # Print exactly as required by Step 6
         for alert in results:
             for inst in alert.instances:
                 print(f"\n{alert.name}")
+                print(f"\nType : {alert.xss_type}")
                 print(f"\nRisk : {alert.risk}")
                 print(f"\nConfidence : {alert.confidence}")
                 print(f"\nURL :\n{inst.uri}")

@@ -1,0 +1,10 @@
+feature,importance
+execution_ratio,0.3433114288484803
+reflection_ratio,0.28984078791173984
+execution_confirmed,0.13317649176588947
+script_context,0.09555567776772064
+event_handler_context,0.09440600956209964
+attribute_context,0.03188513435453376
+text_context,0.011824469789536515
+risk,0.0
+confidence,0.0

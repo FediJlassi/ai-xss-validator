@@ -1,0 +1,30 @@
+# OWASP Juice Shop — SPA, JWT auth handled by the juiceshop adapter
+target:
+  type: juiceshop
+  url: "http://localhost:3000"
+  zap_url: "http://host.docker.internal:3000"
+  seed_endpoints: []
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+credentials:
+  username: ""          # adapter registers its own temporary user
+  password: ""
+
+scan:
+  spider: true
+  ajax: true            # SPA needs the AJAX spider
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  # 40026 excluded: heavy JS + Docker headless browser = hang risk
+  plugins:
+    - 40012
+    - 40014
+    - 40016
+  max_scan_minutes: 20   # SPA crawling is slow; safety net still applies
+
+dataset:
+  enabled: true

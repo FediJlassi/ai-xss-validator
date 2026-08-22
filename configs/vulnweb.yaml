@@ -1,0 +1,42 @@
+
+target:
+  type: generic
+  url: "http://testphp.vulnweb.com"
+  zap_url: "http://testphp.vulnweb.com"   
+  use_crawler: false                      
+  seed_endpoints:
+    - url: "/search.php"
+      method: GET
+      params: ["test"]
+    - url: "/search.php"
+      method: POST
+      params: ["searchFor"]
+    - url: "/listproducts.php"
+      method: GET
+      params: ["cat"]
+    - url: "/artists.php"
+      method: GET
+      params: ["artist"]
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+credentials:
+  username: ""    # absent -> authentication skipped automatically
+  password: ""
+
+scan:
+  spider: false          
+  ajax: false
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"  
+  plugins:
+    - 40012   # XSS Reflected
+    - 40014   # XSS Persistent
+    - 40016   # XSS Persistent - Prime
+  max_scan_minutes: 15     
+
+dataset:
+  enabled: true

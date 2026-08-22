@@ -1,0 +1,37 @@
+
+target:
+  type: generic
+  url: "http://127.0.0.1:8080"                    # change to your target
+  # zap_url: "http://host.docker.internal:8080"   # only if ZAP runs in Docker
+  use_crawler: true                               # BeautifulSoup form/link crawler
+
+
+
+
+  exclusions:
+    - ".*logout.*"
+    - ".*signout.*"
+    - ".*admin.*"
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+credentials:
+  username: ""
+  password: ""
+
+scan:
+  spider: true
+  ajax: false
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  plugins:
+    - 40012
+    - 40014
+    - 40016
+  max_scan_minutes: 15
+
+dataset:
+  enabled: true 

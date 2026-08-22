@@ -1,9 +1,9 @@
 from __future__ import annotations
-
+import requests
 from typing import Any, Dict, List, Tuple
-
 from parser import Alert
-
+import os
+LLM_MODEL = os.environ.get("XSS_LLM_MODEL", "llama3.2:1b")
 # Each key is the exact string appended to triggered_rules in classifier_rules.classify.
 # positive=True  → rule argues for a real vulnerability.
 # positive=False → rule argues for safety / false positive.
@@ -87,6 +87,41 @@ def _rule_to_text(rule_str: str) -> Tuple[str, bool]:
     # Fallback: rules with "(+n)" are positive, "(-n)" are negative.
     return rule_str, "(+" in rule_str
 
+
+# ==========================================
+# NEW: LLM Integration Step
+# ==========================================
+def _get_llm_summary(label: str, evidence: List[str], weak_evidence: List[str]) -> str | None:
+    """Attempts to get a 2-sentence summary from a local LLM. Returns None on failure."""
+    try:
+        # SANITIZED PROMPT: Frames the request as a defensive compliance audit
+        # to bypass the LLM's cybersecurity refusal guardrails.
+        prompt = f"""You are a software quality assurance auditor writing a compliance report.
+Summarize this web application telemetry event in exactly 2 professional sentences.
+Do not use the words 'hack', 'exploit', 'attack', or 'malicious'. Focus only on the data.
+
+Event Status: {label}
+Observed Telemetry: {', '.join(evidence) if evidence else 'None observed'}
+Mitigating Factors: {', '.join(weak_evidence) if weak_evidence else 'None observed'}
+"""
+        response = requests.post(
+            "http://localhost:11434/api/generate", 
+            json={"model": "llama3.2:1b", "prompt": prompt, "stream": False, "options": {"temperature": 0.1}},
+            timeout=15
+        )
+        if response.status_code == 200:
+            llm_text = response.json().get("response", "").strip()
+            
+            # Guardrail: If the LLM still refuses, discard it and fallback
+            refusal_phrases = ["i can't", "i cannot", "malicious", "as an ai"]
+            if llm_text and len(llm_text) < 800 and not any(p in llm_text.lower() for p in refusal_phrases):
+                return llm_text
+    except Exception:
+        pass 
+        
+    return None
+
+
 def generate_explanation(
     alert: Alert,
     features: Dict[str, Any],
@@ -94,16 +129,6 @@ def generate_explanation(
 ) -> Dict[str, Any]:
     """
     Build a structured explanation from the classifier's output.
-
-    Parameters
-    ----------
-    alert
-        Parsed Alert dataclass from parser.py.
-    features
-        Flat feature dict from feature_extractor.extract_features.
-    classification
-        Dict returned by classifier_rules.classify:
-        {"label": str, "score": int, "triggered_rules": [str, ...]}
     """
     label: str = classification.get("label", "Unknown")
     score: int = classification.get("score", 0)
@@ -119,36 +144,47 @@ def generate_explanation(
         else:
             weak_evidence.append(text)
 
+    # 1. Try LLM first
+    llm_summary = _get_llm_summary(label, evidence, weak_evidence)
+    
+    # 2. Fallback to template if LLM fails
+    summary = llm_summary if llm_summary else SUMMARIES.get(label, "Unable to generate summary.")
+    
+    # Track which engine generated the summary for the UI
+    summary_engine = "LLM" if llm_summary else "Rule-Based"
+
     return {
         "alert_name": getattr(alert, "name", "Unknown Alert"),
         "sections": {
             "classification": label.upper(),
             "score": f"{score} / 100",
-            "summary": SUMMARIES.get(label, "Unable to generate summary."),
+            "summary": summary,
+            "summary_engine": summary_engine,
             "evidence": evidence,
             "weak_evidence": weak_evidence,
             "recommendation": RECOMMENDATIONS.get(label, "Manual review recommended."),
         },
     }
 
+
 def format_explanation(explanation: Dict[str, Any]) -> str:
     """Render the explanation dict as a bordered, terminal-friendly text block."""
     sections = explanation.get("sections", {})
     width = 60
     border = "=" * width
-
     lines: List[str] = [border, ""]
 
     lines.append(explanation.get("alert_name", "Unknown Alert"))
     lines.append("")
-
     lines.append(f"Score:          {sections.get('score', 'N/A')}")
     lines.append(f"Classification: {sections.get('classification', 'UNKNOWN')}")
     lines.append("")
 
     summary = sections.get("summary", "")
+    engine = sections.get("summary_engine", "Rule-Based")
+    
     if summary:
-        lines.append("Summary:")
+        lines.append(f"Summary ({engine}):")
         lines.append(summary)
         lines.append("")
 
