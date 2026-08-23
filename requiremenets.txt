@@ -1,0 +1,12 @@
+requests
+beautifulsoup4
+playwright
+rich
+PyYAML
+zaproxy
+pandas
+scikit-learn
+joblib
+matplotlib
+seaborn
+pytest
