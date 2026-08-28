@@ -3,10 +3,11 @@ beautifulsoup4
 playwright
 rich
 PyYAML
-zaproxy
+python-zapv2
 pandas
 scikit-learn
 joblib
 matplotlib
 seaborn
+streamlit
 pytest

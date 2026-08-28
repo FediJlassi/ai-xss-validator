@@ -6,11 +6,11 @@ Instead of trusting ZAP's raw alerts, the framework replays 23 curated payloads 
 
 ## Pipeline
 
-```
-configs/<target>.yaml
+```text
+configs/<target>.yaml  (or Streamlit UI inputs)
         │
         ▼
-   main.py  (--config … --classifier rules|ml)
+   main.py / ui.py  (--config … --classifier rules|ml)
         │
         ▼
  orchestrator.py ──► targets/<adapter>.py     (login / CSRF / cookies / seeding)
@@ -33,31 +33,34 @@ configs/<target>.yaml
 
 ## Key Features
 
-- **Target-agnostic architecture** — the orchestrator contains zero target-specific logic. DVWA, Juice Shop, a local Flask app, or any public HTTPS site are described purely in YAML; per-app quirks (login, CSRF tokens, cookies, JWT headers) live in `src/targets/` adapters.
+- **Target-agnostic architecture** — the orchestrator contains zero target-specific logic. DVWA, Juice Shop, Mutillidae, a local Flask app, or any public HTTPS site (Google XSS Game, Firing Range, Acunetix test sites) are described purely in YAML; per-app quirks (login, CSRF tokens, cookies, JWT headers) live in `src/targets/` adapters.
 - **Browser-confirmed validation** — reflection alone is never enough; GET findings are escalated to real headless-browser execution checks.
 - **Two independent classifiers** — a transparent weighted rule engine (default) and a Random Forest trained on 80 labeled telemetry samples (**94% F1** on a held-out split, with the rule-engine score explicitly excluded from the feature vector to prevent leakage).
-- **Optional LLM polish layer** — a local LLM (Ollama) can rewrite the structured verdict into a 2-sentence executive summary, with a strict, deterministic rule-based fallback if the model is offline or refuses (safety guardrails).
+- **Interactive demonstration dashboard** — a professional Streamlit web UI (`src/ui.py`) that wraps the entire pipeline: load target presets or enter a custom URL + credentials, run scans live, and inspect per-alert telemetry, AI explanations, and ML feature importance without touching the CLI.
+- **Optional LLM polish layer** — a local LLM (Ollama) can rewrite the structured verdict into a 2-sentence executive summary, with strict grounding guardrails and a deterministic rule-based fallback if the model hallucinates, is offline, or refuses.
 - **Safe dataset management** — single canonical CSV schema, UTF-8 enforcement, and deduplication on `(target, security_level, path, method, parameter)`.
 - **Explainability** — every verdict lists the exact evidence and counter-evidence rules that fired.
 
 ## Project Structure
 
-```
+```text
 projet/
 ├── configs/            # one YAML per evaluation target
-│   ├── dvwa.yaml  flask.yaml  generic.yaml
-│   ├── juiceshop.yaml  tunnel.yaml  vulnweb.yaml
-├── data/               # runtime artifacts + datasets
+│   ├── dvwa.yaml  flask.yaml  generic.yaml  juiceshop.yaml
+│   ├── tunnel.yaml  vulnweb.yaml  xssgame.yaml  firingrange.yaml
+│   ├── mutillidae.yaml  testaspnet.yaml
+├── data/               # runtime artifacts + datasets (labeled_dataset_v1.csv frozen)
 ├── docs/               # results.md, future_work.md
 ├── models/             # xss_rf_v1.joblib, feature_names.json
 ├── reports/            # exports + evaluation artifacts (plots, metrics)
 ├── scripts/            # offline tooling
 │   ├── train_classifier.py   compare_classifiers.py
-│   ├── generate_evaluation.py (plots + headline metric)
+│   ├── generate_evaluation.py  extract_seeds_from_report.py
 │   ├── generate_ground_truth.py  prepare_dataset.py  audit_dataset.py
 ├── src/
 │   ├── targets/        # base.py, generic.py, dvwa.py, juiceshop.py
 │   ├── main.py             # CLI entry point
+│   ├── ui.py               # Streamlit demonstration dashboard
 │   ├── orchestrator.py     # target-agnostic ZAP pipeline
 │   ├── config_loader.py    # YAML load/clean/validate
 │   ├── parser.py           # ZAP JSON → Alert model + flattening
@@ -78,12 +81,14 @@ projet/
 - Python 3.11+
 - Docker Desktop (ZAP + target apps)
 - `playwright install chromium`
+- Streamlit (for the dashboard) — included in `requirements.txt`
 
 ## Installation
 
 ```bash
-git clone <repo> && cd projet
-python -m venv .venv && .venv\Scripts\activate   # Windows
+git clone https://github.com/FediJlassi/xss-validator.git && cd xss-validator
+python -m venv .venv
+.venv\Scripts\activate        # Windows
 pip install -r requirements.txt
 playwright install chromium
 ```
@@ -92,21 +97,32 @@ playwright install chromium
 
 ```bash
 # ZAP (required for every scan)
-docker run -d --name zap -p 8080:8080 ghcr.io/zaproxy/zaproxy:stable \
-  zap.sh -daemon -host 0.0.0.0 -port 8080 \
-  -config api.disablekey=true \
+docker run -d --name zap -p 8080:8080 ghcr.io/zaproxy/zaproxy:stable ^
+  zap.sh -daemon -host 0.0.0.0 -port 8080 ^
+  -config api.disablekey=true ^
   -config api.addrs.addr.name=.* -config api.addrs.addr.regex=true
 
 # Targets (pick one)
-docker run --rm -it -p 4280:80 vulnerables/web-dvwa          # DVWA
-docker run --rm -p 3000:3000 bkimminich/juice-shop           # Juice Shop
-python app.py                                                # Flask ground-truth app
+docker run --rm -it -p 4280:80 vulnerables/web-dvwa                 # DVWA
+docker run --rm -p 3000:3000 bkimminich/juice-shop                  # Juice Shop
+docker run -d --name mutillidae -p 8081:80 psychoticmeow/owaspmutillidae  # Mutillidae
+python app.py                                                       # Flask ground-truth app
 
 # Optional: expose the Flask app to the public internet (HTTPS demo)
 cloudflared tunnel --url http://localhost:5000
 ```
 
 ## Usage
+
+### 1. Interactive dashboard (recommended for demos)
+
+```bash
+streamlit run src/ui.py
+```
+
+Select a preset (DVWA, XSS Game, Firing Range, Mutillidae…) or choose **Custom (manual URL)** to type any authorized target and optional credentials directly. The dashboard shows live scan status, the summary cards (ZAP alerts / TP / FP / Needs Review), the alert table, per-alert telemetry features, the AI explanation, and ML feature importance.
+
+### 2. Command line
 
 ```bash
 # Rule-based classifier (default)
@@ -116,8 +132,8 @@ python src/main.py --config configs/dvwa.yaml --classifier rules
 python src/main.py --config configs/dvwa.yaml --classifier ml
 
 # Any other target = just another YAML
-python src/main.py --config configs/flask.yaml
-python src/main.py --config configs/tunnel.yaml --classifier ml
+python src/main.py --config configs/xssgame.yaml
+python src/main.py --config configs/firingrange.yaml --classifier ml
 ```
 
 ### Configuration reference
@@ -161,7 +177,7 @@ python scripts/prepare_dataset.py       # freeze data/labeled_dataset_v1.csv
 | Rule engine | 0.67 | 0.79 | 0.72 |
 | Random Forest | 0.94 | 0.94 | 0.94 |
 
-Headline metric: on the frozen 80-sample dataset the pipeline auto-clears **24/80 (30%)** of ZAP alerts as confirmed false positives and routes **15/80 (19%)** to manual review, leaving only confirmed findings for triage. See `docs/results.md` and `reports/*.png`.
+Headline metric: on the frozen 80-sample dataset the pipeline auto-clears **24/80 (30%)** of ZAP alerts as confirmed false positives and routes **15/80 (19%)** to manual review, leaving only confirmed findings for triage. Full public-benchmark validation (Google Firing Range, 2026-08-26): **65 ZAP alerts → 18 TP / 23 FP / 24 Needs Review**. See `docs/results.md` and `reports/*.png`.
 
 ## Scope & Limitations
 
