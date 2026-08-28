@@ -1,0 +1,142 @@
+[
+    {
+        "url": "/vulnerabilities/brute/",
+        "method": "GET",
+        "params": [
+            "username",
+            "password",
+            "Login"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/exec/",
+        "method": "POST",
+        "params": [
+            "ip",
+            "Submit"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/csrf/",
+        "method": "GET",
+        "params": [
+            "password_new",
+            "password_conf",
+            "Change"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/upload/",
+        "method": "POST",
+        "params": [
+            "MAX_FILE_SIZE",
+            "uploaded",
+            "Upload"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/captcha/",
+        "method": "POST",
+        "params": [
+            "step",
+            "password_new",
+            "password_conf",
+            "Change"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/sqli/",
+        "method": "GET",
+        "params": [
+            "id",
+            "Submit"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/sqli_blind/",
+        "method": "GET",
+        "params": [
+            "id",
+            "Submit"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/weak_id/",
+        "method": "POST",
+        "params": []
+    },
+    {
+        "url": "/vulnerabilities/xss_d/",
+        "method": "GET",
+        "params": [
+            "default"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/xss_r/",
+        "method": "GET",
+        "params": [
+            "name"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/xss_s/",
+        "method": "POST",
+        "params": [
+            "txtName",
+            "mtxMessage",
+            "btnSign",
+            "btnClear"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/csp/",
+        "method": "POST",
+        "params": [
+            "include"
+        ]
+    },
+    {
+        "url": "/vulnerabilities/javascript/",
+        "method": "POST",
+        "params": [
+            "token",
+            "phrase",
+            "send"
+        ]
+    },
+    {
+        "url": "/security.php",
+        "method": "POST",
+        "params": [
+            "security",
+            "seclev_submit",
+            "user_token"
+        ]
+    },
+    {
+        "url": "/security.php?phpids=on",
+        "method": "POST",
+        "params": [
+            "security",
+            "seclev_submit",
+            "user_token"
+        ]
+    },
+    {
+        "url": "/ids_log.php",
+        "method": "GET",
+        "params": [
+            "clear_log"
+        ]
+    },
+    {
+        "url": "/security.php?phpids=off",
+        "method": "POST",
+        "params": [
+            "security",
+            "seclev_submit",
+            "user_token"
+        ]
+    }
+]

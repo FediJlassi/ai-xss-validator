@@ -78,7 +78,11 @@ RECOMMENDATIONS: Dict[str, str] = {
     "Needs Review": "Manual verification recommended before reporting.",
     "Likely False Positive": "Likely false positive. Manual verification recommended before discarding.",
 }
-
+LABEL_ALIASES: Dict[str, str] = {
+    "TP": "True Positive",
+    "FP": "Likely False Positive",
+    "NR": "Needs Review",
+}
 def _rule_to_text(rule_str: str) -> Tuple[str, bool]:
     """Return (human_text, is_positive) for a triggered-rule string."""
     entry = RULE_SENTENCES.get(rule_str)
@@ -92,34 +96,60 @@ def _rule_to_text(rule_str: str) -> Tuple[str, bool]:
 # NEW: LLM Integration Step
 # ==========================================
 def _get_llm_summary(label: str, evidence: List[str], weak_evidence: List[str]) -> str | None:
-    """Attempts to get a 2-sentence summary from a local LLM. Returns None on failure."""
-    try:
-        # SANITIZED PROMPT: Frames the request as a defensive compliance audit
-        # to bypass the LLM's cybersecurity refusal guardrails.
-        prompt = f"""You are a software quality assurance auditor writing a compliance report.
-Summarize this web application telemetry event in exactly 2 professional sentences.
-Do not use the words 'hack', 'exploit', 'attack', or 'malicious'. Focus only on the data.
+    """Attempts to get a 2-sentence summary from a local LLM. Returns None on any failure."""
+    # Kill-switch: default OFF so demos use the deterministic rule-based summary.
+    if os.environ.get("XSS_LLM_ENABLED", "0") != "1":
+        return None
 
-Event Status: {label}
-Observed Telemetry: {', '.join(evidence) if evidence else 'None observed'}
-Mitigating Factors: {', '.join(weak_evidence) if weak_evidence else 'None observed'}
+    try:
+        prompt = f"""You are a security analyst writing an alert summary.
+Write exactly 2 technical sentences.
+
+Final status: {label}
+Evidence list: {', '.join(evidence) if evidence else 'None'}
+
+Rules:
+- Sentence 1 may ONLY restate items from the evidence list above.
+- Sentence 2 must be exactly: "Final status: {label}."
+- NEVER invent IDs, counts, or facts. NEVER mention execution unless the evidence list contains an execution item.
+- Do not use the words 'hack', 'exploit', or 'malicious'.
 """
         response = requests.post(
-            "http://localhost:11434/api/generate", 
-            json={"model": "llama3.2:1b", "prompt": prompt, "stream": False, "options": {"temperature": 0.1}},
-            timeout=15
+            "http://localhost:11434/api/generate",
+            json={"model": LLM_MODEL, "prompt": prompt, "stream": False,
+                  "options": {"temperature": 0.1}},
+            timeout=15,
         )
-        if response.status_code == 200:
-            llm_text = response.json().get("response", "").strip()
-            
-            # Guardrail: If the LLM still refuses, discard it and fallback
-            refusal_phrases = ["i can't", "i cannot", "malicious", "as an ai"]
-            if llm_text and len(llm_text) < 800 and not any(p in llm_text.lower() for p in refusal_phrases):
-                return llm_text
+        if response.status_code != 200:
+            return None
+        llm_text = response.json().get("response", "").strip()
+        if not llm_text or len(llm_text) > 800:
+            return None
+
+        low = llm_text.lower()
+
+        # Refusal guardrail
+        if any(p in low for p in ["i can't", "i cannot", "as an ai", "malicious"]):
+            return None
+        # Grounding 1: we never supply IDs -> any ID is invented
+        if "event id" in low:
+            return None
+        # Grounding 2: no execution evidence -> no execution claims
+        has_exec = any("execution" in e.lower() or "executed" in e.lower() for e in evidence)
+        if not has_exec and any(w in low for w in ["execution", "executed", "successful"]):
+            return None
+        # Grounding 3: verdict contradiction
+        if label != "True Positive" and any(w in low for w in ["vulnerable", "successful payload execution", "exploited"]):
+            return None
+        # Grounding 4: every digit must come from the evidence we sent
+        import re
+        allowed = set(ch for e in evidence for ch in e if ch.isdigit())
+        if set(re.findall(r"\d", llm_text)) - allowed:
+            return None
+
+        return llm_text
     except Exception:
-        pass 
-        
-    return None
+        return None
 
 
 def generate_explanation(
@@ -131,6 +161,7 @@ def generate_explanation(
     Build a structured explanation from the classifier's output.
     """
     label: str = classification.get("label", "Unknown")
+    canonical_label: str = LABEL_ALIASES.get(label, label)
     score: int = classification.get("score", 0)
     triggered_rules: List[str] = classification.get("triggered_rules", [])
 
@@ -144,11 +175,23 @@ def generate_explanation(
         else:
             weak_evidence.append(text)
 
+    # --- NEW BLOCK START: Extract evidence for ML mode ---
+    if not evidence and features:
+        if features.get("execution_confirmed"):
+            evidence.append(f"JavaScript execution confirmed ({features.get('execution_count', 0)} times)")
+        if features.get("num_unescaped_reflections", 0) > 0:
+            evidence.append(f"{features.get('num_unescaped_reflections')} unescaped payload reflections detected")
+        if features.get("event_handler_context"):
+            evidence.append("Payload reached event handler context")
+        if features.get("script_context"):
+            evidence.append("Payload reached executable script context")
+    # --- NEW BLOCK END ---
+
     # 1. Try LLM first
     llm_summary = _get_llm_summary(label, evidence, weak_evidence)
     
     # 2. Fallback to template if LLM fails
-    summary = llm_summary if llm_summary else SUMMARIES.get(label, "Unable to generate summary.")
+    summary = llm_summary if llm_summary else SUMMARIES.get(canonical_label, "Unable to generate summary.")
     
     # Track which engine generated the summary for the UI
     summary_engine = "LLM" if llm_summary else "Rule-Based"
@@ -162,7 +205,7 @@ def generate_explanation(
             "summary_engine": summary_engine,
             "evidence": evidence,
             "weak_evidence": weak_evidence,
-            "recommendation": RECOMMENDATIONS.get(label, "Manual review recommended."),
+            "recommendation": RECOMMENDATIONS.get(canonical_label, "Manual review recommended."),
         },
     }
 

@@ -1,0 +1,29 @@
+target:
+  type: generic
+  url: "http://127.0.0.1:8081"
+  zap_url: "http://host.docker.internal:8081"
+  use_crawler: false
+  exclusions:
+    - ".*phpmyadmin.*"
+  seed_endpoints:
+    - url: "/index.php?page=user-info.php"
+      method: GET
+      params: ["username"]
+    - url: "/index.php?page=pen-test-tool-lookup.php"
+      method: GET
+      params: ["target"]
+    - url: "/index.php?page=user-poll.php"
+      method: GET
+      params: ["choice"]
+
+zap: { proxy: "http://127.0.0.1:8080" }
+
+scan:
+  spider: false        # fast, targeted, reproducible for the demo
+  active: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  plugins: [40012]
+  max_scan_minutes: 4
+
+dataset: { enabled: false }

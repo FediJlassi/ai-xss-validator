@@ -1,0 +1,56 @@
+target:
+  type: generic
+  url: "https://public-firing-range.appspot.com"
+  zap_url: "https://public-firing-range.appspot.com"
+  use_crawler: false
+  seed_endpoints:
+    
+    - url: "/reflected/parameter/body"
+      method: GET
+      params: ["q"]
+    - url: "/reflected/parameter/attribute_quoted"
+      method: GET
+      params: ["q"]
+    - url: "/reflected/parameter/js_eval"
+      method: GET
+      params: ["q"]
+    - url: "/reflected/parameter/title"
+      method: GET
+      params: ["q"]
+    - url: "/reflected/parameter/textarea"
+      method: GET
+      params: ["q"]
+    - url: "/reflected/url/href"
+      method: GET
+      params: ["q"]
+   
+    - url: "/escape/serverside/escapeHtml/attribute_quoted"
+      method: GET
+      params: ["q"]
+    - url: "/escape/serverside/escapeHtml/js_eval"
+      method: GET
+      params: ["q"]
+   
+    - url: "/reflected/filteredstrings/body/caseInsensitive/script"
+      method: GET
+      params: ["q"]
+    - url: "/reflected/parameter/form"
+      method: POST
+      params: ["q"]
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+scan:
+  spider: false         
+  ajax: false
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  plugins:
+    - 40012
+  max_scan_minutes: 4
+
+dataset:
+  enabled: false

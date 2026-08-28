@@ -1,10 +1,10 @@
-# DVWA — authenticated target, CSRF tokens, crawler discovery
+
 target:
   type: dvwa
   url: "http://127.0.0.1:4280"
-  zap_url: "http://host.docker.internal:4280"   # URL ZAP (in Docker) uses
-  security_level: "low"                          # low | medium | high
-  seed_endpoints: []                             # crawler discovers endpoints
+  zap_url: "http://host.docker.internal:4280"   
+  security_level: "low"                         
+  seed_endpoints: []                             
 
 zap:
   proxy: "http://127.0.0.1:8080"

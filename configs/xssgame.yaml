@@ -1,0 +1,35 @@
+# Google XSS Game — public, HTTPS, no auth required
+# Level 1 is a classic Reflected XSS in the `query` parameter.
+target:
+  type: generic
+  url: "https://xss-game.appspot.com"
+  zap_url: "https://xss-game.appspot.com"   # ZAP reaches it directly via the internet
+  use_crawler: false                        # NEVER spider a public Google-owned site
+  seed_endpoints:
+    - url: "/level1/frame"
+      method: GET
+      params: ["query"]
+    - url: "/level2/frame"
+      method: GET
+      params: ["query"]
+
+zap:
+  proxy: "http://127.0.0.1:8080"
+
+credentials:
+  username: ""    # absent -> authentication skipped automatically
+  password: ""
+
+scan:
+  spider: false             # CRITICAL: do not crawl a Google-owned public site
+  ajax: false
+  active: true
+  recurse: true
+  alert_threshold: "LOW"
+  attack_strength: "MEDIUM"
+  plugins:
+    - 40012                 # XSS Reflected (Level 1 is a textbook reflected XSS)
+  max_scan_minutes: 3       # short safety net; this is a tiny target
+
+dataset:
+  enabled: false            # don't pollute your frozen labeled_dataset.csv

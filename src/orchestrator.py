@@ -17,6 +17,8 @@ class ScanOrchestrator:
         self.auth = {}
 
     # ------------------------------------------------------------------ #
+    # public API
+    # ------------------------------------------------------------------ #
     def run(self, raw_report_path: str) -> dict:
         zap = self.zap
         zap.core.new_session(name="scan_session", overwrite=True)
@@ -71,6 +73,8 @@ class ScanOrchestrator:
         return self._save(raw_report_path)
 
     # ------------------------------------------------------------------ #
+    # private helpers
+    # ------------------------------------------------------------------ #
     def _seed(self, endpoints: list) -> None:
         session = self.target.build_proxied_session(self.auth)
 
@@ -83,19 +87,24 @@ class ScanOrchestrator:
             params = {str(p).strip(): "zaptest"
                       for p in ep.get("params", []) if str(p).strip()}
             method = str(ep.get("method", "GET")).strip().upper()
-            
-            # FIX: Increase timeout for remote internet targets
-            timeout = 20 
 
-            try:
-                if method == "POST":
-                    params["Submit"] = "Submit"
-                    resp = session.post(target, data=params, timeout=timeout)
-                else:
-                    resp = session.get(target, params=params, timeout=timeout)
-                print(f"[INFO] Seeded {method} {ep_url} -> HTTP {resp.status_code}")
-            except Exception as e:
-                print(f"[WARNING] Seed {method} {target} failed: {e}")
+            # Public targets need a generous timeout + one automatic retry
+            timeout = 30
+            for attempt in range(2):
+                try:
+                    if method == "POST":
+                        params["Submit"] = "Submit"
+                        resp = session.post(target, data=params, timeout=timeout)
+                    else:
+                        resp = session.get(target, params=params, timeout=timeout)
+                    print(f"[INFO] Seeded {method} {ep_url} -> HTTP {resp.status_code}")
+                    break
+                except Exception as e:
+                    if attempt == 0:
+                        print(f"[INFO] Seed {ep_url} timed out, retrying once...")
+                        time.sleep(3)
+                    else:
+                        print(f"[WARNING] Seed {method} {target} failed: {e}")
         time.sleep(2)
 
     def _active_scan(self, context_name, context_id, endpoints) -> None:
@@ -140,7 +149,7 @@ class ScanOrchestrator:
         ascan_id = zap.ascan.scan(url=self.target.zap_url, recurse=True,
                                   contextid=context_id)
 
-        # FIX: Handle ZAP failing to start the scan (e.g. invalid URL)
+        # Handle ZAP failing to start the scan (e.g. invalid/unreachable URL)
         if not str(ascan_id).isdigit():
             print(f"[WARNING] ZAP failed to start active scan. Response: {ascan_id}")
             print("[INFO] Skipping active scan phase and moving to parsing.")
@@ -148,7 +157,6 @@ class ScanOrchestrator:
 
         last, start = -1, time.time()
         max_seconds = float(self.scan_cfg.get("max_scan_minutes", 15)) * 60
-        # ... keep the rest of the while loop exactly as is ...
 
         while int(zap.ascan.status(ascan_id)) < 100:
             current = int(zap.ascan.status(ascan_id))
@@ -156,7 +164,7 @@ class ScanOrchestrator:
                 print(f"[INFO] Scan progress: {current}%")
                 last = current
             if (time.time() - start) > max_seconds:
-                print(f"[WARNING] Scan exceeded {int(max_seconds/60)} min. Forcing stop.")
+                print(f"[WARNING] Scan exceeded {int(max_seconds / 60)} min. Forcing stop.")
                 zap.ascan.stop(ascan_id)
                 break
             time.sleep(5)
