@@ -3,7 +3,7 @@ beautifulsoup4
 playwright
 rich
 PyYAML
-python-zapv2
+zaproxy
 pandas
 scikit-learn
 joblib
